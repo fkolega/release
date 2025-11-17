@@ -7,8 +7,7 @@ export default function HomePage() {
       <header className="border-b border-slate-200 dark:border-slate-800">
         <div className="py-4 px-6">
           <h1 className="text-base font-semibold">
-            <span className="text-gray-800 dark:text-gray-100">Your</span>
-            <span className="text-gray-500 dark:text-gray-400 font-normal">Project</span>
+            <span className="text-gray-800 dark:text-gray-100">GitHubProject</span>
           </h1>
         </div>
       </header>
