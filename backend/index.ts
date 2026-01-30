@@ -34,12 +34,19 @@ app.get('/api/health', async (c) => {
       mongodb: 'connected'
     });
   } catch (error) {
+    // Log detailed error information server-side for debugging
+    console.error('Health check failed:', {
+      timestamp: new Date().toISOString(),
+      error: error instanceof Error ? error.message : String(error),
+      stack: error instanceof Error ? error.stack : undefined
+    });
+    
+    // Return generic error message to client to avoid information disclosure
     return c.json({
       status: 'unhealthy',
-      message: 'Backend is running but MongoDB connection failed',
+      message: 'Backend is running but database connection is unavailable',
       timestamp: new Date().toISOString(),
-      mongodb: 'disconnected',
-      error: error.message
+      mongodb: 'disconnected'
     }, 503);
   }
 });
